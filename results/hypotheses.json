@@ -1,0 +1,195 @@
+{
+  "tables": {
+    "overall": "\\begin{tabular}{lrrrrr}\n\\toprule\nAlgorithm & Mean gap (\\%) & Median gap (\\%) & Good (\\%) & Best (\\%) & Mean rank \\\\\n\\midrule\nALNS-FR & 18.37 & 6.83 & 6.0 & 1.9 & 4.38 \\\\\nALNS-PR & 2.26 & 1.90 & 27.6 & 16.3 & 2.47 \\\\\nSISR-FR & 16.94 & 5.06 & 9.9 & 7.0 & 3.58 \\\\\nSISR-PR & 1.22 & 0.99 & 50.5 & 67.1 & 1.49 \\\\\nILS-PR & 2.95 & 2.55 & 14.9 & 7.7 & 3.08 \\\\\n\\bottomrule\n\\end{tabular}",
+    "pairwise": "\\begin{tabular}{llrrrl}\n\\toprule\nA & B & $W$ & $p_{\\text{Holm}}$ & $\\hat{A}_{12}$ & Effect \\\\\n\\midrule\nALNS-FR & ALNS-PR & 2925 & <0.001 & 0.84 & large \\\\\nALNS-FR & SISR-FR & 5278 & <0.001 & 0.58 & small \\\\\nALNS-FR & SISR-PR & 383 & <0.001 & 0.92 & large \\\\\nALNS-FR & ILS-PR & 7450 & <0.001 & 0.79 & large \\\\\nALNS-PR & SISR-FR & 11450 & <0.001 & 0.24 & large \\\\\nALNS-PR & SISR-PR & 8700 & <0.001 & 0.69 & medium \\\\\nALNS-PR & ILS-PR & 23268 & <0.001 & 0.40 & small \\\\\nSISR-FR & SISR-PR & 1779 & <0.001 & 0.86 & large \\\\\nSISR-FR & ILS-PR & 16581 & <0.001 & 0.70 & medium \\\\\nSISR-PR & ILS-PR & 4223 & <0.001 & 0.21 & large \\\\\n\\bottomrule\n\\end{tabular}",
+    "h1_ranges": "\\begin{tabular}{lrrrrr}\n\\toprule\nFeature & \\multicolumn{2}{c}{Schneider (P5--P95)} & \\multicolumn{2}{c}{Generated (P5--P95)} & KS $p$ \\\\\n\\midrule\n\\texttt{autonomy\\_ratio} & 1.772 & 7.051 & 1.499 & 4.681 & 0.010 \\\\\n\\texttt{autonomy\\_depot} & 0.622 & 2.410 & 0.449 & 1.088 & <0.001 \\\\\n\\texttt{station\\_density} & 0.210 & 0.210 & 0.040 & 0.290 & <0.001 \\\\\n\\texttt{station\\_coverage} & 0.980 & 1.000 & 0.690 & 1.000 & <0.001 \\\\\n\\texttt{energy\\_isolation\\_max} & 0.074 & 0.306 & 0.134 & 0.488 & <0.001 \\\\\n\\texttt{energy\\_isolation\\_mean} & 0.028 & 0.115 & 0.051 & 0.199 & <0.001 \\\\\n\\texttt{energy\\_linked\\_pairs} & 0.000 & 0.235 & 0.000 & 0.498 & <0.001 \\\\\n\\texttt{mst\\_recharge\\_bound} & 2.232 & 9.048 & 2.407 & 8.712 & 0.050 \\\\\n\\texttt{recharges\\_per\\_route\\_lb} & 0.000 & 0.547 & 0.000 & 0.303 & <0.001 \\\\\n\\texttt{station\\_alignment} & 0.021 & 0.108 & 0.041 & 0.158 & 0.001 \\\\\n\\texttt{station\\_graph\\_density} & 0.905 & 1.000 & 0.696 & 1.000 & 0.012 \\\\\n\\texttt{depot\\_station\\_share} & 0.060 & 0.100 & 0.000 & 0.291 & <0.001 \\\\\n\\texttt{time\\_energy\\_coupling} & 0.047 & 1.801 & 0.095 & 1.134 & 0.011 \\\\\n\\texttt{critical\\_slack\\_share} & 0.000 & 0.527 & 0.000 & 0.461 & 0.666 \\\\\n\\texttt{charging\\_burden} & 0.000 & 0.031 & 0.000 & 0.044 & <0.001 \\\\\n\\texttt{nonlinearity} & 0.000 & 0.000 & 0.000 & 0.284 & <0.001 \\\\\n\\bottomrule\n\\end{tabular}",
+    "h2": "\\begin{tabular}{lrrrr}\n\\toprule\nTarget & $R^2$ classic & $R^2$ classic+energy & $\\Delta R^2$ & $p_{\\text{Holm}}$ \\\\\n\\midrule\ngap ALNS-FR & 0.230 & 0.617 & +0.387 & <0.001 \\\\\ngap ALNS-PR & 0.621 & 0.613 & -0.008 & 0.824 \\\\\ngap SISR-FR & 0.270 & 0.640 & +0.370 & <0.001 \\\\\ngap SISR-PR & 0.352 & 0.369 & +0.017 & 0.588 \\\\\ngap ILS-PR & 0.486 & 0.489 & +0.003 & 0.759 \\\\\nPR gain & 0.272 & 0.640 & +0.368 & <0.001 \\\\\n\\bottomrule\n\\end{tabular}",
+    "pythia": "\\begin{tabular}{lrrrr}\n\\toprule\nAlgorithm & Good (\\%) & Accuracy (\\%) & Precision (\\%) & Recall (\\%) \\\\\n\\midrule\nALNS-FR & 6.0 & 84.6 & 21.7 & 60.0 \\\\\nALNS-PR & 27.6 & 75.2 & 54.1 & 68.7 \\\\\nSISR-FR & 9.9 & 80.5 & 31.5 & 82.9 \\\\\nSISR-PR & 50.5 & 65.6 & 73.4 & 50.0 \\\\\nILS-PR & 14.9 & 77.4 & 37.7 & 79.0 \\\\\n\\bottomrule\n\\end{tabular}",
+    "sensitivity": "\\begin{tabular}{lrrrrrrrr}\n\\toprule\nThreshold & ALNS-FR good (\\%) & ALNS-PR good (\\%) & SISR-FR good (\\%) & SISR-PR good (\\%) & ILS-PR good (\\%) & Selector & SBS & $p$ \\\\\n\\midrule\n0.5\\,\\% & 4.3 & 12.0 & 4.8 & 20.4 & 7.9 & 1.48 & 1.22 & 1.000 \\\\\n1.0\\,\\% & 6.0 & 27.6 & 9.9 & 50.5 & 14.9 & 1.27 & 1.22 & 0.991 \\\\\n2.0\\,\\% & 13.7 & 52.6 & 24.5 & 82.9 & 37.3 & 1.29 & 1.22 & 0.994 \\\\\n\\bottomrule\n\\end{tabular}",
+    "footprints": "\\begin{tabular}{lrrrrrr}\n\\toprule\n & \\multicolumn{3}{c}{Good footprint} & \\multicolumn{3}{c}{Best footprint} \\\\\n\\cmidrule(lr){2-4}\\cmidrule(lr){5-7}\nAlgorithm & Area & Density & Purity & Area & Density & Purity \\\\\n\\midrule\nALNS-FR & 0.002 & 8.20 & 1.00 & 0.000 & 0.00 & 0.00 \\\\\nALNS-PR & 0.022 & 4.92 & 0.91 & 0.002 & 7.08 & 0.80 \\\\\nSISR-FR & 0.004 & 5.36 & 1.00 & 0.006 & 6.02 & 0.81 \\\\\nSISR-PR & 0.012 & 4.63 & 1.00 & 0.292 & 2.79 & 0.74 \\\\\nILS-PR & 0.020 & 5.46 & 0.74 & 0.001 & 11.85 & 0.80 \\\\\n\\bottomrule\n\\end{tabular}",
+    "schneider_classes": "\\begin{tabular}{lrrrrrr}\n\\toprule\nClass & ALNS-FR & ALNS-PR & SISR-FR & SISR-PR & ILS-PR & PR gain (\\%) \\\\\n\\midrule\nC1 & 7.13 & 1.49 & 5.32 & 0.49 & 1.82 & 4.56 \\\\\nC2 & 4.67 & 0.76 & 4.89 & 0.19 & 0.14 & 4.37 \\\\\nR1 & 5.94 & 1.76 & 5.26 & 1.07 & 1.78 & 3.97 \\\\\nR2 & 4.38 & 4.63 & 1.69 & 1.35 & 3.86 & 0.34 \\\\\nRC1 & 7.98 & 2.18 & 6.56 & 0.72 & 2.79 & 5.46 \\\\\nRC2 & 6.00 & 5.52 & 1.88 & 1.30 & 2.44 & 0.56 \\\\\n\\bottomrule\n\\end{tabular}"
+  },
+  "overall": {
+    "friedman": {
+      "chi2": 809.3396686159856,
+      "p": 7.282771466741382e-174,
+      "mean_ranks": [
+        4.376201923076923,
+        2.4735576923076925,
+        3.581730769230769,
+        1.4891826923076923,
+        3.079326923076923
+      ]
+    },
+    "mean_gap": {
+      "ALNS-FR": 18.36504773740913,
+      "ALNS-PR": 2.2577995908927324,
+      "SISR-FR": 16.943651660382923,
+      "SISR-PR": 1.2164813680833964,
+      "ILS-PR": 2.9517107233715194
+    }
+  },
+  "H1": {
+    "coverage_schneider": 0.11864406779661017,
+    "coverage_all": 0.5677966101694916,
+    "coverage_null_mean": 0.16171610169491527,
+    "coverage_null_ci": [
+      0.13983050847457626,
+      0.1823093220338977
+    ],
+    "p_coverage": 0.0009995002498750624,
+    "hull_area_schneider": 0.13615170588700085,
+    "hull_area_null_mean": 0.27477528925831585,
+    "p_area": 0.001996007984031936,
+    "generated_inside_schneider_hull": 0.19,
+    "energy_test": {
+      "E": 1.515392295781501,
+      "p": 0.002
+    },
+    "verdict": "supported"
+  },
+  "H2": {
+    "targets": [
+      {
+        "target": "gap ALNS-FR",
+        "r2_classic": 0.22991895581088964,
+        "r2_all": 0.6165453434006511,
+        "delta": 0.38662638758976153,
+        "p": 2.3294269190121675e-05,
+        "p_holm": 0.00012736105138788645
+      },
+      {
+        "target": "gap ALNS-PR",
+        "r2_classic": 0.6209693538052251,
+        "r2_all": 0.6129166791785753,
+        "delta": -0.008052674626649914,
+        "p": 0.8240236529706053,
+        "p_holm": 0.8240236529706053
+      },
+      {
+        "target": "gap SISR-FR",
+        "r2_classic": 0.26962830361691315,
+        "r2_all": 0.6395877399511944,
+        "delta": 0.36995943633428124,
+        "p": 2.1226841897981075e-05,
+        "p_holm": 0.00012736105138788645
+      },
+      {
+        "target": "gap SISR-PR",
+        "r2_classic": 0.35225649650032326,
+        "r2_all": 0.3692185705443238,
+        "delta": 0.016962074044000547,
+        "p": 0.19615595471561376,
+        "p_holm": 0.5884678641468413
+      },
+      {
+        "target": "gap ILS-PR",
+        "r2_classic": 0.4859654106471145,
+        "r2_all": 0.4889612057897306,
+        "delta": 0.00299579514261604,
+        "p": 0.3792771128014074,
+        "p_holm": 0.7585542256028148
+      },
+      {
+        "target": "PR gain",
+        "r2_classic": 0.27191273824092976,
+        "r2_all": 0.6398662780274968,
+        "delta": 0.36795353978656714,
+        "p": 2.22800851867877e-05,
+        "p_holm": 0.00012736105138788645
+      }
+    ],
+    "n_significant": 3,
+    "top_features": [
+      "time_energy_coupling",
+      "autonomy_depot",
+      "service_ratio",
+      "temporal_compat",
+      "depot_eccentricity",
+      "demand_ratio",
+      "single_trip_slack",
+      "energy_linked_pairs"
+    ],
+    "energy_importance_share": 0.4815219547214127,
+    "verdict": "supported"
+  },
+  "H3": {
+    "median_gain": 3.5995989797423906,
+    "mean_gain": 15.470895336319144,
+    "wilcoxon_FR_gt_PR": {
+      "W": 82472.0,
+      "p": 1.0748911722499206e-63,
+      "n": 410
+    },
+    "share_material": 0.7235576923076923,
+    "median_in": 5.962097487300635,
+    "median_out": 2.392317578673443,
+    "mannwhitney_p": 8.959382734459391e-16,
+    "A12": 0.7379497098646034,
+    "spearman_coupling": [
+      0.6060176561432292,
+      4.601679743422993e-43
+    ],
+    "spearman_twwidth": [
+      -0.2154362572711056,
+      9.293315599269658e-06
+    ],
+    "share_null_outside": 0.2727272727272727,
+    "tree_rule": "|--- time_energy_coupling <= 0.24\n|   |--- time_energy_coupling <= 0.13\n|   |   |--- class: False\n|   |--- time_energy_coupling >  0.13\n|   |   |--- class: False\n|--- time_energy_coupling >  0.24\n|   |--- autonomy_depot <= 1.00\n|   |   |--- class: True\n|   |--- autonomy_depot >  1.00\n|   |   |--- class: False\n",
+    "verdict": "partially supported",
+    "n_region": 141,
+    "share_negative": 0.09615384615384616,
+    "robust_median_gain": 3.9164194409915583,
+    "robust_share_negative": 0.12980769230769232,
+    "spearman_main_vs_robust": 0.9353823062935918
+  },
+  "H3prime": {
+    "rule": {
+      "autonomy_depot": [
+        "<=",
+        1.02
+      ],
+      "time_energy_coupling": [
+        ">=",
+        0.16
+      ]
+    },
+    "confirmatory": true,
+    "n": 360,
+    "n_region": 258,
+    "median_in": 5.383089556918671,
+    "median_out": 0.45214607928468564,
+    "share_material_in": 0.8953488372093024,
+    "share_material_out": 0.3137254901960784,
+    "mannwhitney_p": 1.3315125548644182e-30,
+    "A12": 0.886266909864721,
+    "verdict": "supported"
+  },
+  "H4": {
+    "sbs": "SISR-PR",
+    "gap_sbs": 1.2164813680833964,
+    "gap_vbs": 1.073208421653932,
+    "gap_selector_rf": 1.2708913803374362,
+    "gap_selector_svm": 1.2874656686427244,
+    "wilcoxon_rf": {
+      "W": 1086.0,
+      "p": 0.9905941195111898,
+      "n": 56
+    },
+    "wilcoxon_svm": {
+      "W": 386.0,
+      "p": 0.988733781986541,
+      "n": 32
+    },
+    "closed_rf": -37.97647330497721,
+    "closed_svm": -49.54480404594369,
+    "selection_counts": {
+      "ALNS-FR": 1,
+      "ALNS-PR": 42,
+      "SISR-FR": 10,
+      "SISR-PR": 360,
+      "ILS-PR": 3
+    },
+    "verdict": "not supported"
+  }
+}

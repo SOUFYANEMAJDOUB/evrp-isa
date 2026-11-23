@@ -1,0 +1,6 @@
+# exact versions used for the reported campaign (Python 3.14.2) - see the paper, Section 5
+numpy==2.4.6
+scipy==1.17.1
+pandas==3.0.3
+scikit-learn==1.8.0
+matplotlib==3.10.9
