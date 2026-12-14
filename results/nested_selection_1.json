@@ -1,0 +1,29 @@
+{
+ "threshold": 1.0,
+ "gap_sbs": 1.2164813680833964,
+ "gap_vbs": 1.073208421653932,
+ "gap_rf": 1.271715481703072,
+ "gap_svm": 1.234393977530718,
+ "wilcoxon_rf": {
+  "W": 1100.0,
+  "p": 0.9931194441211614,
+  "n": 56
+ },
+ "wilcoxon_svm": {
+  "W": 70.0,
+  "p": 0.8640261880026323,
+  "n": 14
+ },
+ "feature_frequency": {
+  "time_energy_coupling": 10,
+  "single_trip_slack": 10,
+  "autonomy_depot": 10,
+  "service_ratio": 10,
+  "depot_eccentricity": 10,
+  "critical_slack_share": 10,
+  "energy_isolation_max": 8,
+  "tw_width_cv": 8,
+  "demand_ratio": 3,
+  "station_graph_density": 1
+ }
+}

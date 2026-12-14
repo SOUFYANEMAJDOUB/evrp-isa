@@ -140,3 +140,15 @@ scripts/00…08              les étapes
   (analyse de robustesse).
 - **PyPy** : le cœur du solveur est en Python pur ; sous PyPy, l'étape 04 est typiquement
   plusieurs fois plus rapide (les étapes d'analyse restent sous CPython).
+
+## Revision (Results in Engineering, December 2026)
+
+Additional analyses requested by the reviewers (run after `run_all.py`):
+
+- `python scripts/12_cross_decoding.py`: decodes the final SISR-FR and SISR-PR solutions again under both charging policies with a common near-exact label-setting decoder (`src/evrpisa/policy_dp.py`); output `results/cross_decoding_sisr.jsonl`.
+- `python scripts/13_nested_selection.py`: algorithm selection with feature selection (SIFTED) and projection (PILOT) nested in each outer cross-validation fold; output `results/nested_selection_1.json`.
+- `python scripts/14_revision2.py`: outcomes of the policy comparison, summary of the hypotheses, spread of the portfolio, coverage in the full feature space and with PCA, feature distributions; outputs in `results/latex`, `results/figures` and `results/revision2.md`.
+
+## License
+
+MIT (see `LICENSE`).

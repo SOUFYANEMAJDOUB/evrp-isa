@@ -1,0 +1,12 @@
+\begin{tabular}{p{1.5cm}p{4.3cm}p{4.0cm}p{3.6cm}p{1.8cm}}
+\toprule
+Hypothesis & Measure & Estimate & Test and effect size (95\% CI) & Verdict \\
+\midrule
+H1 & Hull area of the benchmark vs random sets of 56 generated instances & 0.136 vs 0.275 [0.210, 0.343] & $p=0.002$; energy distance $p=0.002$ & supported \\
+H2 & $\Delta R^2$ (classic + energy vs classic), six targets, Holm & ALNS-FR +0.39, ALNS-PR -0.01, SISR-FR +0.37, SISR-PR +0.02, ILS-PR +0.00, PR saving +0.37 & 3 of 6 targets with $p_{\text{Holm}}<0.05$ & supported \\
+H3 & Saving inside vs outside $R^*$ (all instances) & 5.96\% vs 2.39\% & $\hat A_{12}=0.74$ [0.69, 0.79] & partially supported \\
+H3$'$ & Saving inside vs outside $R^{**}$ (confirmatory instances) & 5.38\% vs 0.45\% & $\hat A_{12}=0.89$ [0.85, 0.92] & supported \\
+H3$'$ (both feasible) & Decoder-consistent saving, both policies feasible & 4.29\% vs 0.18\% & $\hat A_{12}=0.86$ [0.82, 0.90] & -- \\
+H4 & Mean gap of the feature-based selector vs SBS (nested CV) & 1.27\% vs 1.22\% (oracle 1.07\%) & one-sided Wilcoxon $p=0.993$ & not supported \\
+\bottomrule
+\end{tabular}
