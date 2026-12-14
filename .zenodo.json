@@ -1,0 +1,11 @@
+{
+  "title": "evrp-isa: instance space analysis of the electric vehicle routing problem with time windows (code, instances and results)",
+  "description": "Instance generator, benchmark conversion, evolved instances, algorithm portfolio (ALNS-FR/PR, SISR-FR/PR, ILS-PR), instance space analysis and scripts reproducing every table and figure of the paper 'Where does partial recharging pay off? An instance space analysis of heuristics for the electric vehicle routing problem with time windows'.",
+  "upload_type": "software",
+  "license": "MIT",
+  "creators": [
+    {"name": "Majdoub, Soufyane", "affiliation": "LISAC Laboratory, Faculty of Sciences Dhar El Mahraz, Sidi Mohamed Ben Abdellah University, Fez, Morocco", "orcid": "0000-0001-8592-6440"},
+    {"name": "Loqman, Chakir", "affiliation": "LISAC Laboratory, Faculty of Sciences Dhar El Mahraz, Sidi Mohamed Ben Abdellah University, Fez, Morocco", "orcid": "0000-0002-8261-9370"}
+  ],
+  "keywords": ["electric vehicle routing", "instance space analysis", "partial recharging", "benchmarking", "algorithm selection"]
+}
