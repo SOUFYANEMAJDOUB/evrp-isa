@@ -5,6 +5,19 @@
 - Generated: 300 instances ; FR prouvé infaisable 21 ; échec heuristique FR 9 ; PR infaisable 0 ; les deux faisables 270 ; gain médian 3.42 % [2.90, 3.87] (glouton), 3.44 % [2.82, 3.88] (décodage cohérent).
 - Evolved: 60 instances ; FR prouvé infaisable 19 ; échec heuristique FR 1 ; PR infaisable 0 ; les deux faisables 40 ; gain médian 0.16 % [0.00, 0.35] (glouton), 0.00 % [0.00, 0.00] (décodage cohérent).
 
+## B4 - Comparaison cohérente du décodeur (Table crossdec)
+- Generated and evolved & inside $R^{**}$ & 208 & 4.29 & [3.75, 5.03] \\
+-  & outside $R^{**}$ & 102 & 0.18 & [0.00, 0.56] \\
+- Generated only & inside $R^{**}$ & 197 & 4.35 & [3.77, 5.04] \\
+-  & outside $R^{**}$ & 73 & 0.70 & [0.30, 1.19] \\
+- Evolved only & inside $R^{**}$ & 11 & 2.70 & [1.34, 22.79] \\
+-  & outside $R^{**}$ & 29 & 0.00 & [0.00, 0.00] \\
+- \multicolumn{2}{l}{\feat{autonomy\_depot} $\le 1.02$ and coupling $\ge 0.16$ ($=R^{**}$)} & 208 & 4.29 & [3.75, 5.03] \\
+- \multicolumn{2}{l}{\feat{autonomy\_depot} $\le 1.02$ and coupling $< 0.16$} & 45 & 0.56 & [0.00, 0.89] \\
+- \multicolumn{2}{l}{\feat{autonomy\_depot} $> 1.02$ and coupling $\ge 0.16$} & 38 & 0.29 & [0.00, 1.59] \\
+- \multicolumn{2}{l}{\feat{autonomy\_depot} $> 1.02$ and coupling $< 0.16$} & 19 & 0.00 & [0.00, 0.11] \\
+- Amélioration médiane par le décodage : FR 0.23 %, PR 0.29 % ; A12 = 0.86.
+
 ## B2 - Résumé des hypothèses pré-enregistrées
 - H1 : 0.136 vs 0.275 [0.210, 0.343] ; $p=0.002$; energy distance $p=0.002$ ; supported
 - H2 : ALNS-FR +0.39, ALNS-PR -0.01, SISR-FR +0.37, SISR-PR +0.02, ILS-PR +0.00, PR saving +0.37 ; 3 of 6 targets with $p_{\text{Holm}}<0.05$ ; supported

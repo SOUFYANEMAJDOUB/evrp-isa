@@ -9,6 +9,7 @@ Writes results/revision2.md, results/latex/revision2_macros.tex, results/latex/t
 results/figures/fig_feature_distributions.pdf, and copies them to the paper (generated/,
 figures/) when the paper folder is found (EVRP_PAPER_DIR).
 
+  B4  decoder-consistent comparison of the two policies (table crossdec)
   B1  outcomes of the FR/PR comparison kept apart: proven infeasibility of full recharging,
       heuristic failure, distance saving (greedy and decoder-consistent), per instance set
   B2  summary of all pre-registered hypotheses with effect sizes and 95% confidence intervals
@@ -142,6 +143,58 @@ def b1_outcomes(g, o):
     o.tables["outcomes"] = "\n".join(tab)
     o.m("outProven", str(int(g.proven.sum()))); o.m("outHeurFail", str(int((g.frfail & ~g.proven).sum())))
     o.m("outBoth", str(int((~g.frfail & ~g.prfail).sum()))); o.m("outPrFail", str(int(g.prfail.sum())))
+    o.line()
+
+
+# ---------------------------------------------------------------------------
+def b4_crossdec(perf, coords, feat, o):
+    """Decoder-consistent comparison of the two policies (Table 'crossdec' of the paper)."""
+    o.line("## B4 - Comparaison cohérente du décodeur (Table crossdec)")
+    x = pd.DataFrame([json.loads(l) for l in open(config.RESULTS / "cross_decoding_sisr.jsonl")])
+
+    def mn(*vals):
+        v = [z for z in vals if z is not None and z == z]
+        return min(v) if v else np.nan
+    x["FRs"] = [mn(a, b, c) for a, b, c in zip(x.FRdp_FR, x.FRdp_PR, x.greedy_FR)]
+    x["PRs"] = [mn(a, b, c) for a, b, c in zip(x.PRdp_PR, x.PRdp_FR, x.greedy_PR)]
+    g = x.groupby("instance").agg(FRs=("FRs", "mean"), PRs=("PRs", "mean"),
+                                  FRg=("greedy_FR", "mean"), PRg=("greedy_PR", "mean"),
+                                  fFRs=("FRs", lambda s: s.notna().all()), fPRs=("PRs", lambda s: s.notna().all()),
+                                  fFRg=("greedy_FR", lambda s: s.notna().all()), fPRg=("greedy_PR", lambda s: s.notna().all()))
+    g = g.join(coords[["source"]]).join(feat[["autonomy_depot", "time_energy_coupling"]])
+    g["gain"] = 100 * (g.FRs - g.PRs) / g.FRs
+    conf = g.source.isin(["generated", "evolved"])
+    both = g.fFRs & g.fPRs
+    rule = in_rule(g)
+
+    def boot(v):
+        rng = np.random.default_rng(1); v = np.asarray(v, float)
+        return np.percentile([np.median(rng.choice(v, len(v))) for _ in range(4000)], [2.5, 97.5])
+    rows = []
+    for lab, src in (("Generated and evolved", ["generated", "evolved"]), ("Generated only", ["generated"]), ("Evolved only", ["evolved"])):
+        m = g.source.isin(src) & both
+        for k, (grp, mm) in enumerate((("inside $R^{**}$", m & rule), ("outside $R^{**}$", m & ~rule))):
+            v = g.loc[mm, "gain"]; c = boot(v)
+            rows.append(f"{lab if k == 0 else ''} & {grp} & {len(v)} & {v.median():.2f} & [{c[0]:.2f}, {c[1]:.2f}] \\\\")
+    a, b = g.loc[conf & both & rule, "gain"], g.loc[conf & both & ~rule, "gain"]
+    p = sps.mannwhitneyu(a, b, alternative="greater").pvalue
+    o.m("cdN", str(int((conf & both).sum()))); o.m("cdA", fmt(a12(a, b))); o.m("cdP", pm(p))
+    lo = g.autonomy_depot <= 1.02; hi = g.time_energy_coupling >= 0.16
+    cross = []
+    for txt, mm in ((r"\feat{autonomy\_depot} $\le 1.02$ and coupling $\ge 0.16$ ($=R^{**}$)", lo & hi),
+                    (r"\feat{autonomy\_depot} $\le 1.02$ and coupling $< 0.16$", lo & ~hi),
+                    (r"\feat{autonomy\_depot} $> 1.02$ and coupling $\ge 0.16$", ~lo & hi),
+                    (r"\feat{autonomy\_depot} $> 1.02$ and coupling $< 0.16$", ~lo & ~hi)):
+        v = g.loc[conf & both & mm, "gain"]; c = boot(v)
+        cross.append(f"\\multicolumn{{2}}{{l}}{{{txt}}} & {len(v)} & {v.median():.2f} & [{c[0]:.2f}, {c[1]:.2f}] \\\\")
+    d = g.loc[conf & both & g.fFRg & g.fPRg]
+    o.m("cdFrImp", fmt(100 * ((d.FRg - d.FRs) / d.FRg).median()))
+    o.m("cdPrImp", fmt(100 * ((d.PRg - d.PRs) / d.PRg).median()))
+    tab = ["\\begin{tabular}{llrrr}", "\\toprule", "Instances & Group & $n$ & Median saving (\\%) & 95\\% CI \\\\", "\\midrule"] + rows + ["\\midrule"] + cross + ["\\bottomrule", "\\end{tabular}"]
+    o.tables["crossdec"] = "\n".join(tab)
+    for r in rows + cross:
+        o.line("- " + r)
+    o.line(f"- Amélioration médiane par le décodage : FR {o.macros['cdFrImp']} %, PR {o.macros['cdPrImp']} % ; A12 = {o.macros['cdA']}.")
     o.line()
 
 
@@ -345,6 +398,7 @@ def main():
     o.line(f"# Analyses de révision 2 (profil {name})"); o.line()
     g = load_pair_table(perf, coords, feat)
     b1_outcomes(g, o)
+    b4_crossdec(perf, coords, feat, o)
     b2_hypotheses(g, coords, model, hyp, nested, o)
     b3_spread(perf, o)
     c_coverage(coords, feat, model, o)
