@@ -6,6 +6,8 @@
 - Evolved: 60 instances ; FR prouvé infaisable 19 ; échec heuristique FR 1 ; PR infaisable 0 ; les deux faisables 40 ; gain médian 0.16 % [0.00, 0.35] (glouton), 0.00 % [0.00, 0.00] (décodage cohérent).
 
 ## B4 - Comparaison cohérente du décodeur (Table crossdec)
+- Benchmark (gain_g) : dans R** 35 inst., médiane 4.22 [3.36, 4.98] ; hors R** 21 inst., 0.19 [0.10, 0.69] ; A12 = 0.88.
+- Benchmark (gain) : dans R** 35 inst., médiane 4.18 [3.13, 4.62] ; hors R** 21 inst., 0.00 [0.00, 0.02] ; A12 = 0.92.
 - Generated and evolved & inside $R^{**}$ & 208 & 4.29 & [3.75, 5.03] \\
 -  & outside $R^{**}$ & 102 & 0.18 & [0.00, 0.56] \\
 - Generated only & inside $R^{**}$ & 197 & 4.35 & [3.77, 5.04] \\

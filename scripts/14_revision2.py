@@ -187,6 +187,20 @@ def b4_crossdec(perf, coords, feat, o):
                     (r"\feat{autonomy\_depot} $> 1.02$ and coupling $< 0.16$", ~lo & ~hi)):
         v = g.loc[conf & both & mm, "gain"]; c = boot(v)
         cross.append(f"\\multicolumn{{2}}{{l}}{{{txt}}} & {len(v)} & {v.median():.2f} & [{c[0]:.2f}, {c[1]:.2f}] \\\\")
+    # external check: benchmark instances (not produced by the generator)
+    bm = (g.source == "schneider") & both & g.fFRg & g.fPRg
+    g["gain_g"] = 100 * (g.FRg - g.PRg) / g.FRg
+    rb = in_rule(g) & bm
+    for key, col in (("G", "gain_g"), ("S", "gain")):
+        x, y = g.loc[rb, col], g.loc[bm & ~in_rule(g), col]
+        cx, cy = boot(x), boot(y)
+        o.m(f"bmIn{key}", fmt(x.median())); o.m(f"bmOut{key}", fmt(y.median()))
+        o.m(f"bmInLo{key}", fmt(cx[0])); o.m(f"bmInHi{key}", fmt(cx[1]))
+        o.m(f"bmOutLo{key}", fmt(cy[0])); o.m(f"bmOutHi{key}", fmt(cy[1]))
+        o.m(f"bmA{key}", fmt(a12(x, y))); o.m(f"bmP{key}", pm(sps.mannwhitneyu(x, y, alternative="greater").pvalue))
+        o.line(f"- Benchmark ({col}) : dans R** {len(x)} inst., médiane {x.median():.2f} [{cx[0]:.2f}, {cx[1]:.2f}] ; "
+               f"hors R** {len(y)} inst., {y.median():.2f} [{cy[0]:.2f}, {cy[1]:.2f}] ; A12 = {a12(x, y):.2f}.")
+    o.m("bmNin", str(int(rb.sum()))); o.m("bmNout", str(int((bm & ~in_rule(g)).sum())))
     d = g.loc[conf & both & g.fFRg & g.fPRg]
     o.m("cdFrImp", fmt(100 * ((d.FRg - d.FRs) / d.FRg).median()))
     o.m("cdPrImp", fmt(100 * ((d.PRg - d.PRs) / d.PRg).median()))
